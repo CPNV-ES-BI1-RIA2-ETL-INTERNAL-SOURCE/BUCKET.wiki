@@ -31,27 +31,30 @@ And unittest.mock is used to mock services.
 
 ## fastapi
 Very popular Python for developing fast, modern web APIs.
-- Simplicity
-- Intuitive 
-- Native asynchronous support
+
+Pros:
+
+- Quick to Code
+- High Performance
+- Easily create plugins
+
+Cons:
+
+- Community Support
+- Uses Pydamtic for request validation which is sometimes difficult to understand and requires you to write your own custom validator.
+
+[Source](https://www.moesif.com/blog/api-product-management/api-analytics/Top-5-Python-REST-API-Frameworks/)
 
 [Official doc](https://fastapi.tiangolo.com/)
 
 Using routes : 
 Explanation of changes
 Router (routes.py):
-
-We've moved the /load route into an APIRouter to better organize routes and avoid overloading the Server class.
-The router now contains the /load route, and this approach allows for better scalability.
+We now use ``/api/v2/objects`` as the main route to interact with the api.
 Server (server.py):
 
 Server now includes the router with self.app.include_router(router), making it easy to add new routes in the future.
 The Server class remains responsible for managing the FastAPI instance, as well as connecting and disconnecting the cloud service.
-
-## google-cloud-storage
-Official library to connect to google cloud storage.
-
-[Official doc](https://cloud.google.com/storage/docs/reference/libraries)
 
 ## boto3
 Chosen because it is the official library for python.
@@ -66,4 +69,4 @@ Chosen because it is the official library for python.
 ## Uvicorn
 Uvicorn is a lightweight, high-performance ASGI (Asynchronous Server Gateway Interface) server designed to run modern Python applications such as FastAPI or Starlette. 
 
-Finally, I use fastapi directly, which will itself create a server without needing Unicorn.
+Finally, we use fastapi directly, which will itself create a server without needing Unicorn.
